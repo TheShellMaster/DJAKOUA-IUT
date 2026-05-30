@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!-- balise html : Indique la langue de la page, ici le français (fr) -->
+<html lang="fr">
+<head>
+    <!-- Méta-données de la page (non visibles directement sur le site) -->
+    <meta charset="UTF-8"> <!-- Gère les accents et caractères spéciaux -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Rend le site "responsive" (adaptable aux mobiles) -->
+    <title>DJAKOUA- Portfolio</title> <!-- Titre affiché dans l'onglet du navigateur -->
+    
+    <!-- Lien vers notre fichier CSS pour le design -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Importation d'une police d'écriture moderne depuis Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER : C'est la barre de navigation en haut du site -->
+    <header class="navbar">
+        <!-- Logo du site -->
+        <div class="logo">DJAKOUA<span> BRAYAN</span></div>
+        
+        <!-- Menu de navigation -->
+        <nav>
+            <ul class="nav-links">
+                <!-- Les liens utilisent des "ancres" (ex: #accueil) pour scroller vers la bonne section -->
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECTION ACCUEIL : La première zone visible du site -->
+    <section id="accueil" class="hero section-light">
+        <div class="hero-content">
+            <!-- h1 est le titre principal (le plus important pour le référencement) -->
+            <h1>Je suis <span class="highlight">Brayan</span>, Développeur en devenir</h1>
+            <h2>passionné par le web et le design !</h2>
+            
+            <!-- Bouton pour diriger vers les projets -->
+            <a href="#projets" class="btn">Voir mes projets</a>
+        </div>
+        <div class="hero-image">
+            <img src="photo-profil.jpg" alt="Photo de profil Brayan">
+        </div>
+    </section>
+
+    <!-- SECTION À PROPOS : Présentation personnelle -->
+    <section id="apropos" class="about section-gray">
+        <div class="container">
+            <h2 class="section-title">À propos</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <!-- p (paragraphe) pour le texte, strong pour mettre en gras -->
+                    <p>Je m'appelle <strong>Brayan</strong>, passionné par la création de sites web modernes et interactifs.</p>
+                    <p>Je suis actuellement étudiant(e) en <span class="highlight font-bold">développement web</span>, et je cherche à améliorer mes compétences en JavaScript, HTML et CSS.</p>
+                    <p>J'adore transformer mes idées en projets concrets et expérimenter avec les nouvelles technologies.</p>
+                    
+                    <!-- Bouton pour télécharger un CV -->
+                    <a href="cv.pdf" target="_blank" class="btn">Télécharger mon CV</a>
+                </div>
+                <div class="about-image">
+                    <!-- Diaporama (slideshow) des photos de profil de la version lourde -->
+                    <div class="premium-slideshow">
+                        <img src="photo1.jpg" alt="Brayan 1" class="slide slide-1">
+                        <img src="photo2.jpg" alt="Brayan 2" class="slide slide-2">
+                        <img src="photo3.jpg" alt="Brayan 3" class="slide slide-3">
+                        <img src="photo4.jpg" alt="Brayan 4" class="slide slide-4">
+                        <img src="photo5.jpg" alt="Brayan 5" class="slide slide-5">
+                        <img src="photo7.jpg" alt="Brayan 7" class="slide slide-6">
+                        <img src="photo8.jpg" alt="Brayan 8" class="slide slide-7">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PROJETS : Affichage des réalisations sous forme de cartes -->
+    <section id="projets" class="projects section-light">
+        <div class="container">
+            <h2 class="section-title">Mes Projets</h2>
+            
+            <!-- Grille contenant les projets -->
+            <div class="projects-grid">
+                
+                <!-- Projet 1 : ZenitDB -->
+                <div class="project-card">
+                    <img src="zenit_db.png" alt="ZenitDB Architecture" class="project-img">
+                    <h3>ZenitDB</h3>
+                    <p>Un système de gestion de base de données expérimental conçu pour explorer le stockage bas niveau.</p>
+                    <div class="tags">
+                        <span>#C++</span>
+                        <span>#Data</span>
+                        <span>#Architecture</span>
+                    </div>
+                    <a href="https://github.com/TheShellMaster/zenitDB" target="_blank" class="btn btn-small">GitHub</a>
+                </div>
+
+                <!-- Projet 2 : Bot-Gemini -->
+                <div class="project-card">
+                    <img src="bot_gemini.png" alt="Bot IA Gemini" class="project-img">
+                    <h3>Bot-Gemini</h3>
+                    <p>Un robot conversationnel performant intégrant l'API de Google Gemini pour fournir des réponses intelligentes.</p>
+                    <div class="tags">
+                        <span>#Python</span>
+                        <span>#API</span>
+                        <span>#Gemini</span>
+                    </div>
+                    <a href="https://github.com/TheShellMaster/BOT-GEMINI" target="_blank" class="btn btn-small">GitHub</a>
+                </div>
+
+                <!-- Projet 3 : Calculatrice Web -->
+                <div class="project-card">
+                    <img src="calc_web.png" alt="Calculatrice Web" class="project-img">
+                    <h3>Calculatrice Web</h3>
+                    <p>Une application web dynamique gérant la logique des opérations mathématiques en temps réel.</p>
+                    <div class="tags">
+                        <span>#HTML</span>
+                        <span>#CSS</span>
+                        <span>#JS</span>
+                    </div>
+                    <a href="#" class="btn btn-small">Local</a>
+                </div>
+
+                <!-- Projet 4 : Cine-Lux / Projet Cinéma -->
+                <div class="project-card">
+                    <img src="cine_lux.png" alt="Cine-Lux Streaming Interface" class="project-img">
+                    <h3>Cine-Lux</h3>
+                    <p>Plateforme web de présentation de films inspirée des géants du streaming avec front-end immersif.</p>
+                    <div class="tags">
+                        <span>#Front-End</span>
+                        <span>#UI/UX</span>
+                    </div>
+                    <a href="https://github.com/TheShellMaster/cine-lux" target="_blank" class="btn btn-small">GitHub</a>
+                </div>
+
+                <!-- Projet 5 : Plasma AI -->
+                <div class="project-card">
+                    <img src="plasma_ai.png" alt="Plasma AI Neural Network" class="project-img">
+                    <h3>Plasma AI</h3>
+                    <p>Modèle basé sur Hermes 3B, entraîné via Google Colab pour tester le fine-tuning d'IA.</p>
+                    <div class="tags">
+                        <span>#Colab</span>
+                        <span>#Hermes-3B</span>
+                        <span>#IA</span>
+                    </div>
+                    <a href="https://github.com/TheShellMaster/PLASMA-AI" target="_blank" class="btn btn-small">GitHub</a>
+                </div>
+
+                <!-- Projet 6 : Bot WhatsApp Termux -->
+                <div class="project-card">
+                    <img src="bot_whatsapp.png" alt="WhatsApp Bot" class="project-img">
+                    <h3>Bot WhatsApp</h3>
+                    <p>Un système automatisé conçu pour s'exécuter dans un environnement Termux sur appareil mobile.</p>
+                    <div class="tags">
+                        <span>#Termux</span>
+                        <span>#WhatsApp-API</span>
+                        <span>#Automation</span>
+                    </div>
+                    <a href="#" class="btn btn-small">Local</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION COMPÉTENCES : Barres de progression -->
+    <section id="competences" class="skills section-gray">
+        <div class="container">
+            <h2 class="section-title">Mes Compétences</h2>
+            <div class="skills-grid">
+                
+                <!-- Colonne Soft Skills (savoir-être) -->
+                <div class="skills-card">
+                    <h3>Soft Skills</h3>
+                    
+                    <!-- Barre de compétence 1 -->
+                    <div class="skill-bar">
+                        <span>Gestion de projet</span>
+                        <!-- La div 'progress' représente le fond gris, 'progress-fill' représente le remplissage cyan -->
+                        <div class="progress"><div class="progress-fill" style="width: 80%;"></div></div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <span>Résolution de problème</span>
+                        <div class="progress"><div class="progress-fill" style="width: 70%;"></div></div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <span>Adaptabilité</span>
+                        <div class="progress"><div class="progress-fill" style="width: 90%;"></div></div>
+                    </div>
+                </div>
+                
+                <!-- Colonne Hard Skills (compétences techniques) -->
+                <div class="skills-card">
+                    <h3>Hard Skills</h3>
+                    <div class="skill-bar">
+                        <span>HTML</span>
+                        <div class="progress"><div class="progress-fill" style="width: 95%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <span>CSS</span>
+                        <div class="progress"><div class="progress-fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <span>JavaScript</span>
+                        <div class="progress"><div class="progress-fill" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <span>VS Code</span>
+                        <div class="progress"><div class="progress-fill" style="width: 90%;"></div></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT : Formulaire de demande d'information -->
+    <section id="contact" class="contact section-dark">
+        <div class="container">
+            <h2 class="section-title title-light">Vous avez un <span class="highlight">projet en tête ?</span><br>N'hésitez pas à me <span class="highlight">contacter</span></h2>
+            
+            <!-- Le formulaire (id utilisé par JavaScript pour intercepter l'envoi) -->
+            <form id="contact-form" class="contact-form">
+                <!-- Ligne contenant 2 champs (Nom et Prénom) côte à côte -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prenom">Votre prénom</label>
+                        <input type="text" id="prenom" required placeholder="John"> <!-- 'required' rend le champ obligatoire -->
+                    </div>
+                    <div class="form-group">
+                        <label for="nom">Votre nom</label>
+                        <input type="text" id="nom" required placeholder="Doe">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sujet">Votre sujet</label>
+                    <input type="text" id="sujet" required placeholder="Développement d'un site vitrine">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <!-- textarea permet d'écrire sur plusieurs lignes -->
+                    <textarea id="message" rows="5" required placeholder="Écrivez votre message ici !"></textarea>
+                </div>
+                
+                <!-- Bouton d'envoi du formulaire -->
+                <button type="submit" class="btn btn-submit">Envoyer</button>
+                
+                <!-- Cette div servira à afficher le message de confirmation avec JavaScript -->
+                <div id="form-feedback" class="feedback"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER : Le pied de page du site -->
+    <footer class="footer">
+        <p>Designed by <span class="highlight">Brayan</span> with HTML CSS JS</p>
+        <p>Tous droits réservés - 2026</p>
+    </footer>
+
+    <!-- Importation de notre fichier JavaScript (toujours à la fin du body pour que le HTML se charge en premier) -->
+    <script src="script.js"></script>
+</body>
+</html>

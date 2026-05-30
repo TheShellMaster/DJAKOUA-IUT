@@ -1,0 +1,466 @@
+/* =========================================================
+   1. VARIABLES CSS (Pour définir nos couleurs et polices) 
+   ========================================================= */
+:root {
+    --primary: #00D2D3;      /* Couleur principale (Cyan) */
+    --primary-dark: #00A3A4; /* Cyan plus foncé pour le survol (hover) */
+    --dark: #1E272E;         /* Gris très foncé */
+    --darker: #101417;       /* Noir/Gris pour le pied de page */
+    --gray-bg: #F5F6FA;      /* Gris clair pour les fonds de section */
+    --light: #FFFFFF;        /* Blanc */
+    --text: #2F3640;         /* Couleur du texte principal */
+    --text-light: #718093;   /* Couleur du texte secondaire/grisé */
+    --font: 'Inter', sans-serif; /* Notre police Google */
+}
+
+/* =========================================================
+   2. RESET DE BASE 
+   Permet d'enlever les marges par défaut des navigateurs
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Évite que les bordures agrandissent les boîtes */
+}
+
+/* Ajoute un défilement doux (fluide) quand on clique sur un lien du menu */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font); /* Utilise la police 'Inter' */
+    color: var(--text);
+    line-height: 1.6; /* Espace entre les lignes de texte */
+    overflow-x: hidden; /* Empêche le site de déborder horizontalement */
+}
+
+/* Enlève le soulignement bleu par défaut de tous les liens */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Conteneur principal pour centrer le contenu sur grand écran */
+.container {
+    max-width: 1000px;
+    margin: 0 auto; /* Auto à gauche et à droite pour centrer */
+    padding: 0 20px; /* Marges intérieures */
+}
+
+/* Classes utilitaires réutilisables partout */
+.font-bold { font-weight: 700; }
+.highlight { color: var(--primary); }
+
+/* =========================================================
+   3. SECTIONS COMMUNES 
+   ========================================================= */
+/* Différentes couleurs de fond pour séparer visuellement les sections */
+.section-light { background-color: var(--light); padding: 80px 0; }
+.section-gray { background-color: var(--gray-bg); padding: 80px 0; }
+.section-dark { background-color: var(--darker); padding: 80px 0; }
+
+/* Titres de section centrés et en cyan */
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 50px;
+    color: var(--primary);
+    font-weight: 700;
+}
+.title-light { color: var(--light); } /* Titre blanc sur fond noir */
+
+/* =========================================================
+   4. BOUTONS 
+   ========================================================= */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: var(--primary);
+    color: var(--light);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease; /* Rend l'animation de survol très fluide (0.3 secondes) */
+    border: 2px solid var(--primary);
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Effet quand la souris passe (hover) sur le bouton */
+.btn:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px); /* Le bouton monte légèrement vers le haut */
+    box-shadow: 0 8px 15px rgba(0, 210, 211, 0.2); /* Ajoute une belle ombre lumineuse */
+}
+
+.btn-small {
+    padding: 8px 30px;
+    font-size: 0.95rem;
+    border-radius: 20px;
+}
+
+.btn-submit {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    padding: 15px 40px;
+    border-radius: 6px;
+    width: 200px;
+    align-self: center; /* Centre le bouton dans le formulaire */
+}
+
+/* =========================================================
+   5. NAVIGATION (HEADER) 
+   ========================================================= */
+.navbar {
+    display: flex; /* Aligne le logo et le menu sur la même ligne (flexbox) */
+    justify-content: space-between; /* Écarte le logo (à gauche) et le menu (à droite) */
+    align-items: center;
+    padding: 20px 10%;
+    background-color: var(--darker);
+    color: var(--light);
+    position: sticky; /* Le menu reste collé en haut de l'écran lors du scroll */
+    top: 0;
+    z-index: 1000; /* Assure que le menu passe TOUJOURS par-dessus le reste du contenu */
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    list-style: none; /* Enlève les puces (les points) des listes (li) */
+    gap: 30px; /* Espace entre chaque lien du menu */
+}
+
+.nav-links li a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    color: var(--text-light);
+}
+
+.nav-links li a:hover {
+    color: var(--primary);
+}
+
+/* =========================================================
+   6. SECTION ACCUEIL (HERO) 
+   ========================================================= */
+.hero {
+    display: flex;
+    align-items: center; /* Centre verticalement */
+    justify-content: center; /* Centre horizontalement */
+    padding: 100px 10%;
+    min-height: 70vh; /* Prend au moins 70% de la hauteur de la fenêtre (ViewHeight) */
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1; /* Prend la moitié de l'espace disponible */
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.hero-content h1 .highlight { font-weight: 700; }
+
+.hero-content h2 {
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* L'illustration fait une animation (nommée 'float') infinie */
+.hero-image img {
+    max-width: 100%;
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--primary);
+    box-shadow: 0 15px 35px rgba(0, 210, 211, 0.4);
+    animation: float 5s ease-in-out infinite; 
+}
+
+/* Définition de l'animation pour donner l'impression de flotter de haut en bas */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); } /* Monte de 15 pixels à la moitié du temps */
+    100% { transform: translateY(0); }
+}
+
+/* =========================================================
+   7. SECTION À PROPOS 
+   ========================================================= */
+.about-grid {
+    display: grid; /* Utilisation de CSS Grid (super puissant pour la mise en page) */
+    grid-template-columns: 1fr 1fr; /* On crée 2 colonnes parfaitement égales (1 fraction chacune) */
+    gap: 50px;
+    align-items: center;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.about-image {
+    display: flex;
+    justify-content: center;
+}
+
+/* Diaporama (slideshow) des photos de profil */
+.premium-slideshow {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%; /* Rend le diaporama parfaitement rond, assorti à l'image du Hero */
+    overflow: hidden;
+    border: 6px solid var(--primary);
+    box-shadow: 0 15px 35px rgba(0, 210, 211, 0.4);
+    animation: float 6s ease-in-out infinite; /* Flotte comme l'image du hero ! */
+    transition: transform 0.5s;
+}
+
+.premium-slideshow:hover {
+    transform: scale(1.05); /* Zoom très léger (5%) au survol */
+}
+
+.slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: slideAnim 28s infinite;
+}
+
+.slide-1 { animation-delay: 0s; }
+.slide-2 { animation-delay: 4s; }
+.slide-3 { animation-delay: 8s; }
+.slide-4 { animation-delay: 12s; }
+.slide-5 { animation-delay: 16s; }
+.slide-6 { animation-delay: 20s; }
+.slide-7 { animation-delay: 24s; }
+
+@keyframes slideAnim {
+    0% { opacity: 0; transform: scale(1.05); }
+    3% { opacity: 1; transform: scale(1); }
+    14.28% { opacity: 1; transform: scale(1.02); }
+    17.28% { opacity: 0; transform: scale(1.05); }
+    100% { opacity: 0; }
+}
+
+/* =========================================================
+   8. SECTION PROJETS 
+   ========================================================= */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes de même taille (répétées) */
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--light);
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    overflow: hidden; /* Empêche les images de déborder et de casser les coins ronds ! */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    padding-bottom: 20px;
+}
+
+.project-card:hover {
+    transform: translateY(-10px); /* Toute la carte du projet monte au survol */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08); /* L'ombre grandit */
+}
+
+/* L'image de présentation (que j'ai rajoutée) pour chaque projet */
+.project-img {
+    width: 100%; /* L'image prend toute la largeur de la carte */
+    height: 180px; /* On impose une hauteur fixe pour que toutes les cartes fassent la même taille */
+    object-fit: cover; /* Demande au navigateur de couper l'image (cropper) sans jamais la déformer */
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding: 0 15px;
+    color: var(--dark);
+}
+
+.project-card p {
+    margin-bottom: 20px;
+    padding: 0 15px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    min-height: 60px;
+}
+
+/* Zone contenant les #html, #css, etc. */
+.tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tags span {
+    font-size: 0.8rem;
+    color: var(--primary);
+    background-color: rgba(0, 210, 211, 0.1); /* Cyan avec 10% d'opacité (très transparent) */
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   9. SECTION COMPÉTENCES 
+   ========================================================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colonnes (Soft skills / Hard skills) */
+    gap: 40px;
+}
+
+.skills-card {
+    background: var(--light);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+}
+
+.skills-card h3 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    color: var(--text);
+}
+
+.skill-bar { margin-bottom: 20px; }
+.skill-bar span {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Le fond de la barre de progression (gris clair) */
+.progress {
+    height: 8px;
+    background: #E8EBEF;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Le remplissage dynamique (cyan). Initialement de width 0, modifié par le JavaScript */
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    width: 0; 
+    transition: width 1.5s ease-out; /* Animation très fluide du remplissage (1.5 secondes) */
+}
+
+/* =========================================================
+   10. SECTION CONTACT 
+   ========================================================= */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Permet de placer le Nom et le Prénom parfaitement côte à côte (2 colonnes) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--light);
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+/* Style des champs où on tape au clavier (input) et grande zone de texte (textarea) */
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: none;
+    background: #FFFFFF;
+    color: var(--text);
+    font-family: var(--font);
+    outline: none; /* Enlève l'ignoble bordure noire par défaut des navigateurs */
+    transition: box-shadow 0.3s;
+}
+
+/* Effet lorsqu'on clique à l'intérieur d'un champ pour écrire (focus) */
+.form-group input:focus, .form-group textarea:focus {
+    box-shadow: 0 0 0 3px var(--primary); /* Ajoute un contour cyan esthétique */
+}
+
+.feedback {
+    margin-top: 15px;
+    text-align: center;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* =========================================================
+   11. FOOTER 
+   ========================================================= */
+.footer {
+    background: var(--darker);
+    color: var(--text-light);
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+/* =========================================================
+   12. RESPONSIVE (POUR LES TÉLÉPHONES MOBILES !)
+   C'est ce qu'on appelle les "Media Queries".
+   Ce code s'active UNIQUEMENT si l'écran fait 768 pixels de large ou moins (Tablettes et téléphones)
+   ========================================================= */
+@media (max-width: 768px) {
+    /* Sur téléphone, l'illustration passe EN DESSOUS du texte au lieu d'à côté */
+    .hero { flex-direction: column; text-align: center; padding-top: 50px; }
+    
+    /* Toutes nos grilles qui avaient 2 ou 3 colonnes passent à UNE SEULE colonne (1fr) */
+    .about-grid, .skills-grid, .projects-grid, .form-row { grid-template-columns: 1fr; }
+    
+    /* On cache complètement le menu classique (qui prendrait trop de place).
+       Dans un vrai projet pro, on le remplacerait par une icône de menu "Hamburger" ☰ */
+    .nav-links { display: none; }
+    
+    /* Le pied de page s'empile verticalement et se centre */
+    .footer { flex-direction: column; text-align: center; gap: 10px; }
+}
