@@ -8,6 +8,18 @@
 document.addEventListener("DOMContentLoaded", () => {
     
     /* ===============================================================
+       0. MENU HAMBURGER POUR MOBILE
+       =============================================================== */
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+    
+    /* ===============================================================
        1. ANIMATION DES BARRES DE COMPÉTENCES AU DÉFILEMENT (SCROLL)
        =============================================================== */
     

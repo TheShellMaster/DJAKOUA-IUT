@@ -52,6 +52,18 @@ a {
 .font-bold { font-weight: 700; }
 .highlight { color: var(--primary); }
 
+/* Animation pour les sections qui apparaissent au scroll */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* =========================================================
    3. SECTIONS COMMUNES 
    ========================================================= */
@@ -59,6 +71,16 @@ a {
 .section-light { background-color: var(--light); padding: 80px 0; }
 .section-gray { background-color: var(--gray-bg); padding: 80px 0; }
 .section-dark { background-color: var(--darker); padding: 80px 0; }
+
+/* Animation de fondu pour toutes les sections */
+section {
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 /* Titres de section centrés et en cyan */
 .section-title {
@@ -124,6 +146,15 @@ a {
     z-index: 1000; /* Assure que le menu passe TOUJOURS par-dessus le reste du contenu */
 }
 
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--light);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
 .logo {
     font-size: 1.3rem;
     font-weight: 700;
@@ -159,6 +190,8 @@ a {
     padding: 100px 10%;
     min-height: 70vh; /* Prend au moins 70% de la hauteur de la fenêtre (ViewHeight) */
     gap: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .hero-content {
@@ -215,6 +248,10 @@ a {
     grid-template-columns: 1fr 1fr; /* On crée 2 colonnes parfaitement égales (1 fraction chacune) */
     gap: 50px;
     align-items: center;
+}
+
+.about-text {
+    text-align: left;
 }
 
 .about-text p {
@@ -277,6 +314,7 @@ a {
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* 3 colonnes de même taille (répétées) */
     gap: 30px;
+    justify-content: center;
 }
 
 .project-card {
@@ -392,6 +430,7 @@ a {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    width: 100%;
 }
 
 /* Permet de placer le Nom et le Prénom parfaitement côte à côte (2 colonnes) */
@@ -443,6 +482,11 @@ a {
     display: flex;
     justify-content: space-between;
     font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.footer p {
+    margin: 0;
 }
 
 /* =========================================================
@@ -452,15 +496,146 @@ a {
    ========================================================= */
 @media (max-width: 768px) {
     /* Sur téléphone, l'illustration passe EN DESSOUS du texte au lieu d'à côté */
-    .hero { flex-direction: column; text-align: center; padding-top: 50px; }
+    .hero { 
+        flex-direction: column; 
+        text-align: center; 
+        padding: 50px 5%;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.4rem;
+    }
+    
+    .hero-image img {
+        width: 250px;
+        height: 250px;
+    }
     
     /* Toutes nos grilles qui avaient 2 ou 3 colonnes passent à UNE SEULE colonne (1fr) */
-    .about-grid, .skills-grid, .projects-grid, .form-row { grid-template-columns: 1fr; }
+    .about-grid, .skills-grid, .projects-grid, .form-row { 
+        grid-template-columns: 1fr; 
+    }
     
-    /* On cache complètement le menu classique (qui prendrait trop de place).
-       Dans un vrai projet pro, on le remplacerait par une icône de menu "Hamburger" ☰ */
-    .nav-links { display: none; }
+    .about-text {
+        text-align: center;
+    }
+    
+    .premium-slideshow {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+    }
+    
+    /* Menu hamburger pour mobile */
+    .nav-links { 
+        display: none; 
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--darker);
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .navbar {
+        padding: 15px 5%;
+    }
+    
+    /* Bouton menu hamburger */
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: var(--light);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
     
     /* Le pied de page s'empile verticalement et se centre */
-    .footer { flex-direction: column; text-align: center; gap: 10px; }
+    .footer { 
+        flex-direction: column; 
+        text-align: center; 
+        gap: 10px; 
+        padding: 20px 5%;
+    }
+    
+    .contact-form {
+        padding: 0 20px;
+    }
+    
+    .btn-submit {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .projects-grid {
+        gap: 20px;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+    }
+}
+
+/* Responsive pour très petits écrans */
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.6rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.1rem;
+    }
+    
+    .hero-image img {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .premium-slideshow {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .project-card {
+        padding-bottom: 15px;
+    }
+    
+    .project-card h3 {
+        font-size: 1rem;
+    }
+    
+    .project-card p {
+        font-size: 0.85rem;
+        min-height: 80px;
+    }
+    
+    .tags {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .tags span {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+    }
+    
+    .skills-card {
+        padding: 25px 20px;
+    }
+    
+    .section-light, .section-gray, .section-dark {
+        padding: 50px 0;
+    }
 }
